@@ -1,0 +1,20 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Documentation/Performance" />
+
+# Performance Engineering
+
+## Virtualization Strategy
+
+- `@tanstack/react-virtual` mounts only rows intersecting the scroll viewport plus `overscan` (`21–29` DOM rows for `100,000` records).
+- Virtual rows are positioned via GPU-composited `transform: translateY(...)` rather than mutating `top`/`left` on scroll.
+- `GridHeader`, `GridFooter`, `GridRow`, and `GridCell` are memoized with primitive active/selected props so moving focus or selecting a row only re-renders affected rows.
+
+## Measured Results (Chromium 159 / Node v24.14.1)
+
+- **100K Dataset Generation**: `128.07 ms` avg (`75.41 ms` min)
+- **100K Multi-Field Filter**: `4.18 ms` avg (Node)
+- **Mounted DOM Rows**: `21` initial / `29` scrolling (out of `100,000`)
+- **Smooth Scroll (`80 px/frame`)**: `53.3 FPS` (`18.75 ms` avg frame)
+
+See `docs/BENCHMARKS.md` for full environment details, interaction latencies, and reproducible scripts.

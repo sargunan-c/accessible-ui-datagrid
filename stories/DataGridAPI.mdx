@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Documentation/Data Grid API Reference" />
+
+# DataGrid API Reference (`accessible-ui/data-grid`)
+
+```tsx
+import { DataGrid, EMPLOYEE_COLUMNS, getDefaultEmployeeDataset } from 'accessible-ui/data-grid';
+```
+
+## Props (`DataGridProps<TData>`)
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `readonly TData[]` | required | Row records |
+| `columns` | `ColumnDef<TData, unknown>[]` | required | TanStack Table column definitions |
+| `getRowId` | `(row: TData) => string` | required | Stable row ID extractor |
+| `rowHeight` | `number` | `40` | Fixed row height in px |
+| `height` | `number` | `520` | Scrollable viewport height in px |
+| `overscan` | `number` | `8` | Extra rows mounted above/below viewport |
+| `selectable` | `boolean` | `true` | Enable row selection column |
+| `selectionMode` | `'single' \| 'multiple'` | `'multiple'` | Selection model |
+| `selectedRowIds` | `readonly string[]` | — | Controlled selection IDs |
+| `onSelectionChange` | `(ids: string[]) => void` | — | Selection change callback |
+| `sorting` / `defaultSorting` | `SortingState` | `[]` | Controlled/uncontrolled sort state |
+| `columnPinning` / `defaultColumnPinning` | `ColumnPinningState` | `{ left: ['__select__'], right: [] }` | Sticky left/right pinned column IDs |
+| `columnVisibility` | `Record<string, boolean>` | — | Column visibility map |
+| `loading` | `boolean` | `false` | Renders skeleton loading rows |
+| `emptyMessage` | `string` | `'No matching records found.'` | Empty state copy |

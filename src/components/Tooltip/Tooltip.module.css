@@ -1,0 +1,45 @@
+.container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: var(--aui-z-tooltip);
+  max-width: 18rem;
+  padding: var(--aui-space-1) var(--aui-space-2);
+  font-size: var(--aui-text-xs);
+  font-weight: 500;
+  line-height: var(--aui-leading-tight);
+  color: var(--aui-text-inverse);
+  background-color: var(--aui-text-primary);
+  border-radius: var(--aui-radius-sm);
+  box-shadow: var(--aui-shadow-md);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.top {
+  bottom: calc(100% + var(--aui-space-2));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bottom {
+  top: calc(100% + var(--aui-space-2));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.left {
+  right: calc(100% + var(--aui-space-2));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.right {
+  left: calc(100% + var(--aui-space-2));
+  top: 50%;
+  transform: translateY(-50%);
+}

@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Documentation/Introduction & Quick Start" />
+
+# Accessible UI + 100K Virtualized Data Grid
+
+An enterprise-grade, accessible React 18 + TypeScript component library featuring nine reusable UI primitives and a high-performance 100,000-row virtualized Data Grid built with `@tanstack/react-table` and `@tanstack/react-virtual`.
+
+## Installation
+
+```bash
+npm install accessible-ui @tanstack/react-table @tanstack/react-virtual
+```
+
+Peer dependencies: `react >= 18` and `react-dom >= 18`.
+
+## Quick Start
+
+Import the design tokens and component styles once at your application entry point:
+
+```tsx
+import 'accessible-ui/styles.css';
+import { Button, Input, Modal, DataGrid, EMPLOYEE_COLUMNS, getDefaultEmployeeDataset } from 'accessible-ui';
+```
+
+Or import individual tree-shakeable component entry points:
+
+```tsx
+import 'accessible-ui/styles.css';
+import { Button } from 'accessible-ui/button';
+import { Input } from 'accessible-ui/input';
+import { DataGrid } from 'accessible-ui/data-grid';
+```
+
+## Theme Support
+
+Toggle light and dark themes by setting `data-theme` on `<html>`:
+
+```html
+<html data-theme="dark">
+```
+
+All semantic color tokens automatically adapt while preserving WCAG AA contrast ratios.

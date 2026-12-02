@@ -1,0 +1,116 @@
+.viewport {
+  position: fixed;
+  right: var(--aui-space-4);
+  bottom: var(--aui-space-4);
+  z-index: var(--aui-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--aui-space-2);
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--aui-space-3);
+  padding: var(--aui-space-3) var(--aui-space-4);
+  background-color: var(--aui-bg-surface);
+  color: var(--aui-text-primary);
+  border: 1px solid var(--aui-border-default);
+  border-left-width: 4px;
+  border-radius: var(--aui-radius-md);
+  box-shadow: var(--aui-shadow-md);
+  pointer-events: auto;
+}
+
+.success {
+  border-left-color: var(--aui-success);
+}
+
+.error {
+  border-left-color: var(--aui-danger);
+}
+
+.warning {
+  border-left-color: var(--aui-warning);
+}
+
+.info {
+  border-left-color: var(--aui-info);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--aui-radius-full);
+  font-size: var(--aui-text-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.success .icon {
+  background-color: var(--aui-success-subtle);
+  color: var(--aui-success);
+}
+
+.error .icon {
+  background-color: var(--aui-danger-subtle);
+  color: var(--aui-danger);
+}
+
+.warning .icon {
+  background-color: var(--aui-warning-subtle);
+  color: var(--aui-warning);
+}
+
+.info .icon {
+  background-color: var(--aui-info-subtle);
+  color: var(--aui-info);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--aui-text-sm);
+  font-weight: 600;
+  color: var(--aui-text-primary);
+}
+
+.description {
+  margin-top: var(--aui-space-1);
+  font-size: var(--aui-text-xs);
+  color: var(--aui-text-secondary);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--aui-radius-sm);
+  color: var(--aui-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  background-color: var(--aui-bg-subtle);
+  color: var(--aui-text-primary);
+}
+
+.closeButton:focus-visible {
+  outline: none;
+  box-shadow: var(--aui-focus-ring);
+}

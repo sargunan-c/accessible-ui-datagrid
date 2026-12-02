@@ -1,0 +1,122 @@
+.wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--aui-bg-surface);
+  border: 1px solid var(--aui-border-default);
+  border-radius: var(--aui-radius-lg);
+}
+
+.wrapper:focus-visible {
+  outline: none;
+  box-shadow: var(--aui-focus-ring);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--aui-text-sm);
+}
+
+.caption {
+  padding: var(--aui-space-3) var(--aui-space-4);
+  font-size: var(--aui-text-sm);
+  font-weight: 600;
+  text-align: left;
+  color: var(--aui-text-primary);
+  border-bottom: 1px solid var(--aui-border-subtle);
+}
+
+.th {
+  padding: var(--aui-space-3) var(--aui-space-4);
+  font-size: var(--aui-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--aui-text-secondary);
+  background-color: var(--aui-bg-subtle);
+  border-bottom: 1px solid var(--aui-border-default);
+  white-space: nowrap;
+}
+
+.td {
+  padding: var(--aui-space-3) var(--aui-space-4);
+  color: var(--aui-text-primary);
+  border-bottom: 1px solid var(--aui-border-subtle);
+  vertical-align: middle;
+}
+
+.tr:last-child .td {
+  border-bottom: none;
+}
+
+.tr:hover {
+  background-color: var(--aui-bg-subtle);
+}
+
+.selectedRow {
+  background-color: var(--aui-bg-selected);
+}
+
+.selectedRow:hover {
+  background-color: var(--aui-bg-selected-hover);
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.checkboxCell {
+  width: 2.75rem;
+  text-align: center;
+}
+
+.checkboxCell input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--aui-accent-solid);
+  cursor: pointer;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aui-space-1);
+  padding: 0;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.sortButton:focus-visible {
+  outline: none;
+  box-shadow: var(--aui-focus-ring);
+  border-radius: var(--aui-radius-sm);
+}
+
+.sortIcon {
+  font-size: 0.6875rem;
+  color: var(--aui-text-muted);
+}
+
+.left {
+  text-align: left;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+.emptyCell {
+  padding: var(--aui-space-8) var(--aui-space-4);
+  text-align: center;
+  color: var(--aui-text-muted);
+}

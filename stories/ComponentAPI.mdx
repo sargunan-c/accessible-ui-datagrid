@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Documentation/Component API Reference" />
+
+# Component API Reference
+
+## 1. Button (`accessible-ui/button`)
+- `variant`: `'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'`
+- `size`: `'sm' | 'md' | 'lg'`
+- `loading`: `boolean` (sets `aria-busy="true"` and disables click)
+- `loadingText`: `string`
+- `leftIcon` / `rightIcon`: `ReactNode`
+- `fullWidth`: `boolean`
+
+## 2. Input (`accessible-ui/input`)
+- `type`: `'text' | 'email' | 'password' | 'number'`
+- `label`: `string` (`hideLabel?: boolean`)
+- `helperText` / `error`: `string` (automatically linked via `aria-describedby` and `aria-invalid`)
+- Supports controlled (`value` + `onChange`) and uncontrolled (`defaultValue`) modes.
+
+## 3. Select (`accessible-ui/select`)
+- `options`: `{ value: string; label: string; disabled?: boolean }[]`
+- `value` / `defaultValue` / `onValueChange`
+- `emptyMessage`: rendered and announced when `options.length === 0`.
+
+## 4. Modal (`accessible-ui/modal`)
+- `open`: `boolean`, `onClose`: `() => void`
+- `title`, `description`, `header`, `footer`, `size`: `'sm' | 'md' | 'lg'`
+- Built-in focus trap, `Escape` dismissal, backdrop scroll lock, and focus restoration.
+
+## 5. Toast (`accessible-ui/toast`)
+- Wrap your app in `<ToastProvider maxToasts={5} defaultDuration={5000}>`.
+- Call `const { toast, dismiss, dismissAll } = useToast();`.
+- `variant`: `'success' | 'error' | 'warning' | 'info'` (`role="alert"` for errors, `role="status"` for others).
+
+## 6. Tooltip (`accessible-ui/tooltip`)
+- `content`: `ReactNode`, `placement`: `'top' | 'bottom' | 'left' | 'right'`, `disabled?: boolean`
+- Opens on hover/focus, closes on blur/Escape, links trigger via `aria-describedby`.
+
+## 7. Skeleton (`accessible-ui/skeleton`)
+- `variant`: `'text' | 'circular' | 'rectangular'`
+- `width`, `height`, `lines`, `label`
+- Respects `prefers-reduced-motion`.
+
+## 8. Pagination (`accessible-ui/pagination`)
+- `page`, `totalItems`, `pageSize`, `onPageChange`, `onPageSizeChange`, `pageSizeOptions`, `disabled`.
+
+## 9. Table&lt;T&gt; (`accessible-ui/table`)
+- Strongly typed generic `<Table<T> data={...} columns={...} getRowId={...} />`.
+- Supports sorting (`aria-sort`), single/multi row selection, loading skeletons, and empty states.

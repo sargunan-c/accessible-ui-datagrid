@@ -1,0 +1,106 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--aui-space-4);
+  font-size: var(--aui-text-sm);
+  color: var(--aui-text-secondary);
+}
+
+.summary {
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--aui-space-4);
+}
+
+.pageSizeGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--aui-space-2);
+}
+
+.pageSizeLabel {
+  font-size: var(--aui-text-xs);
+  color: var(--aui-text-muted);
+}
+
+.pageSizeSelect {
+  height: 2rem;
+  padding: 0 var(--aui-space-2);
+  font-size: var(--aui-text-xs);
+  color: var(--aui-text-primary);
+  background-color: var(--aui-bg-surface);
+  border: 1px solid var(--aui-border-default);
+  border-radius: var(--aui-radius-md);
+  cursor: pointer;
+}
+
+.pageSizeSelect:focus-visible {
+  outline: none;
+  box-shadow: var(--aui-focus-ring);
+}
+
+.pageList {
+  display: flex;
+  align-items: center;
+  gap: var(--aui-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 var(--aui-space-2);
+  font-size: var(--aui-text-xs);
+  font-weight: 500;
+  color: var(--aui-text-primary);
+  background-color: var(--aui-bg-surface);
+  border: 1px solid var(--aui-border-default);
+  border-radius: var(--aui-radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--aui-transition-fast),
+    border-color var(--aui-transition-fast);
+}
+
+.pageButton:hover:not(:disabled):not(.active) {
+  background-color: var(--aui-bg-subtle);
+  border-color: var(--aui-border-strong);
+}
+
+.pageButton:focus-visible {
+  outline: none;
+  box-shadow: var(--aui-focus-ring);
+}
+
+.pageButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.active {
+  background-color: var(--aui-accent-solid);
+  border-color: var(--aui-accent-solid);
+  color: var(--aui-accent-text);
+}
+
+.ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 2rem;
+  color: var(--aui-text-muted);
+  user-select: none;
+}

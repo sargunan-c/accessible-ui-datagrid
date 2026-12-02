@@ -1,0 +1,140 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--aui-space-2);
+  font-family: var(--aui-font-sans);
+  font-weight: 500;
+  line-height: 1;
+  border-radius: var(--aui-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--aui-transition-fast),
+    border-color var(--aui-transition-fast),
+    color var(--aui-transition-fast),
+    opacity var(--aui-transition-fast);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--aui-focus-ring);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.sm {
+  height: 2rem;
+  padding: 0 var(--aui-space-3);
+  font-size: var(--aui-text-xs);
+}
+
+.md {
+  height: 2.375rem;
+  padding: 0 var(--aui-space-4);
+  font-size: var(--aui-text-sm);
+}
+
+.lg {
+  height: 2.75rem;
+  padding: 0 var(--aui-space-5);
+  font-size: var(--aui-text-md);
+}
+
+/* Variants */
+.primary {
+  background-color: var(--aui-accent-solid);
+  color: var(--aui-accent-text);
+  border-color: var(--aui-accent-solid);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--aui-accent-hover);
+  border-color: var(--aui-accent-hover);
+}
+
+.secondary {
+  background-color: var(--aui-bg-subtle);
+  color: var(--aui-text-primary);
+  border-color: var(--aui-border-default);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--aui-bg-hover);
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--aui-accent);
+  border-color: var(--aui-border-strong);
+}
+
+.outline:hover:not(:disabled) {
+  background-color: var(--aui-accent-subtle);
+  border-color: var(--aui-accent);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--aui-text-primary);
+  border-color: transparent;
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--aui-bg-subtle);
+}
+
+.danger {
+  background-color: var(--aui-danger-solid);
+  color: var(--aui-danger-text);
+  border-color: var(--aui-danger-solid);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--aui-danger-hover);
+  border-color: var(--aui-danger-hover);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.spinner {
+  width: 0.9em;
+  height: 0.9em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--aui-radius-full);
+  animation: aui-spin 0.65s linear infinite;
+}
+
+@keyframes aui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.5s;
+  }
+}

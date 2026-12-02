@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Documentation/Accessibility" />
+
+# Accessibility Architecture
+
+Every component and the flagship Data Grid are engineered against **WCAG 2.1 AA** and **WAI-ARIA Authoring Practices Guide (APG)** patterns.
+
+## Key Practices
+
+- **Native Semantics First**: `<button>`, `<input>`, `<select>`, `<table>`, and `<nav>` are used wherever native elements provide built-in accessibility.
+- **ARIA Grid Pattern**:
+  - `role="grid"`, `aria-rowcount`, `aria-colcount`, `aria-multiselectable`
+  - `role="row"` with `aria-rowindex` (1-based including header) and `aria-selected`
+  - `role="columnheader"` with `aria-sort="ascending" | "descending" | "none"`
+  - `role="gridcell"` with `aria-colindex` and roving `tabIndex` (`0` on active cell, `-1` on all others)
+- **Live Announcements**: Polite `aria-live="polite"` status region announces sort changes, column pinning actions, and row selection counts.
+- **Keyboard Navigation**:
+  - `ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight`
+  - `Home` / `End` / `Ctrl+Home` / `Ctrl+End`
+  - `PageUp` / `PageDown` (scrolls virtualized rows into view and updates focus)
+  - `Space` / `Enter` to toggle selection; `Shift+ArrowUp` / `Shift+ArrowDown` for range selection
+  - `ArrowLeft` / `ArrowRight` on resize handles for keyboard-only column resizing
+- **Automated Verification**: Verified with `@storybook/addon-a11y` and `@axe-core/playwright` across component gallery, default/sorted/selected/pinned Data Grid states, Modal, and Toast with **0 serious or critical violations**.

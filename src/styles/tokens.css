@@ -1,0 +1,168 @@
+:root {
+  /* Typography */
+  --aui-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  --aui-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  --aui-text-xs: 0.75rem;
+  --aui-text-sm: 0.875rem;
+  --aui-text-md: 1rem;
+  --aui-text-lg: 1.125rem;
+  --aui-text-xl: 1.25rem;
+  --aui-text-2xl: 1.5rem;
+
+  --aui-leading-tight: 1.25;
+  --aui-leading-normal: 1.5;
+
+  /* Spacing */
+  --aui-space-1: 0.25rem;
+  --aui-space-2: 0.5rem;
+  --aui-space-3: 0.75rem;
+  --aui-space-4: 1rem;
+  --aui-space-5: 1.25rem;
+  --aui-space-6: 1.5rem;
+  --aui-space-8: 2rem;
+  --aui-space-10: 2.5rem;
+  --aui-space-12: 3rem;
+
+  /* Radius */
+  --aui-radius-sm: 0.25rem;
+  --aui-radius-md: 0.375rem;
+  --aui-radius-lg: 0.5rem;
+  --aui-radius-xl: 0.75rem;
+  --aui-radius-full: 9999px;
+
+  /* Z-index layers */
+  --aui-z-base: 1;
+  --aui-z-sticky-col: 10;
+  --aui-z-sticky-header: 20;
+  --aui-z-sticky-corner: 30;
+  --aui-z-dropdown: 40;
+  --aui-z-modal: 50;
+  --aui-z-toast: 60;
+  --aui-z-tooltip: 70;
+
+  /* Transitions */
+  --aui-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --aui-transition-normal: 180ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Light Theme Colors */
+  --aui-bg-canvas: #f8fafc;
+  --aui-bg-surface: #ffffff;
+  --aui-bg-subtle: #f1f5f9;
+  --aui-bg-hover: #e2e8f0;
+  --aui-bg-selected: #eff6ff;
+  --aui-bg-selected-hover: #dbeafe;
+  --aui-bg-backdrop: rgba(15, 23, 42, 0.52);
+
+  --aui-text-primary: #0f172a;
+  --aui-text-secondary: #334155;
+  --aui-text-muted: #4b5563;
+  --aui-text-inverse: #ffffff;
+
+  --aui-border-default: #cbd5e1;
+  --aui-border-subtle: #e2e8f0;
+  --aui-border-strong: #94a3b8;
+
+  --aui-accent: #1d4ed8;
+  --aui-accent-solid: #1d4ed8;
+  --aui-accent-hover: #1e40af;
+  --aui-accent-subtle: #eff6ff;
+  --aui-accent-text: #ffffff;
+
+  --aui-danger: #b91c1c;
+  --aui-danger-solid: #b91c1c;
+  --aui-danger-hover: #991b1b;
+  --aui-danger-subtle: #fef2f2;
+  --aui-danger-text: #ffffff;
+
+  --aui-success: #15803d;
+  --aui-success-subtle: #f0fdf4;
+  --aui-success-border: #86efac;
+
+  --aui-warning: #a16207;
+  --aui-warning-subtle: #fefce8;
+  --aui-warning-border: #fde047;
+
+  --aui-info: #0369a1;
+  --aui-info-subtle: #f0f9ff;
+  --aui-info-border: #7dd3fc;
+
+  --aui-skeleton-base: #e2e8f0;
+  --aui-skeleton-highlight: #f1f5f9;
+
+  /* Shadows */
+  --aui-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+  --aui-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.1);
+  --aui-shadow-lg: 0 16px 32px -4px rgba(15, 23, 42, 0.16);
+  --aui-shadow-pin-left: 4px 0 8px -2px rgba(15, 23, 42, 0.08);
+  --aui-shadow-pin-right: -4px 0 8px -2px rgba(15, 23, 42, 0.08);
+
+  /* Focus */
+  --aui-focus-ring: 0 0 0 2px var(--aui-bg-surface), 0 0 0 4px var(--aui-accent);
+}
+
+[data-theme='dark'] {
+  --aui-bg-canvas: #0b1120;
+  --aui-bg-surface: #111827;
+  --aui-bg-subtle: #1e293b;
+  --aui-bg-hover: #293548;
+  --aui-bg-selected: #172554;
+  --aui-bg-selected-hover: #1e3a8a;
+  --aui-bg-backdrop: rgba(2, 6, 23, 0.72);
+
+  --aui-text-primary: #f8fafc;
+  --aui-text-secondary: #cbd5e1;
+  --aui-text-muted: #94a3b8;
+  --aui-text-inverse: #0f172a;
+
+  --aui-border-default: #334155;
+  --aui-border-subtle: #1e293b;
+  --aui-border-strong: #475569;
+
+  --aui-accent: #60a5fa;
+  --aui-accent-solid: #2563eb;
+  --aui-accent-hover: #1d4ed8;
+  --aui-accent-subtle: #172554;
+  --aui-accent-text: #ffffff;
+
+  --aui-danger: #f87171;
+  --aui-danger-solid: #b91c1c;
+  --aui-danger-hover: #991b1b;
+  --aui-danger-subtle: #450a0a;
+  --aui-danger-text: #ffffff;
+
+  --aui-success: #4ade80;
+  --aui-success-subtle: #052e16;
+  --aui-success-border: #166534;
+
+  --aui-warning: #facc15;
+  --aui-warning-subtle: #422006;
+  --aui-warning-border: #854d0e;
+
+  --aui-info: #38bdf8;
+  --aui-info-subtle: #082f49;
+  --aui-info-border: #075985;
+
+  --aui-skeleton-base: #1e293b;
+  --aui-skeleton-highlight: #334155;
+
+  --aui-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --aui-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  --aui-shadow-lg: 0 16px 32px -4px rgba(0, 0, 0, 0.6);
+  --aui-shadow-pin-left: 4px 0 8px -2px rgba(0, 0, 0, 0.4);
+  --aui-shadow-pin-right: -4px 0 8px -2px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --aui-transition-fast: 0ms;
+    --aui-transition-normal: 0ms;
+  }
+}
+
+[data-reduced-motion='true'] {
+  --aui-transition-fast: 0ms;
+  --aui-transition-normal: 0ms;
+}
