@@ -7,3 +7,6 @@ playwright-report
 test-results
 *.local
 .DS_Store
+
+.vercel
+.env*
