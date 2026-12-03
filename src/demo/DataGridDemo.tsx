@@ -151,7 +151,7 @@ export function DataGridDemo() {
           ariaLabel="Employee Directory 100K Data Grid"
           height={520}
           rowHeight={40}
-          overscan={8}
+          overscan={4}
         />
       </div>
     </section>

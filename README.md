@@ -7,7 +7,7 @@ A production-grade, accessible React 18 + TypeScript UI component library paired
 This project combines:
 
 1. **Nine independent, reusable, WCAG-conscious UI components** (`Button`, `Input`, `Select`, `Modal`, `Toast`, `Tooltip`, `Skeleton`, `Pagination`, and strongly typed generic `Table<T>`) styled with CSS Modules and semantic CSS custom properties.
-2. **A flagship Virtualized Data Grid** capable of rendering **100,000 deterministic employee records** while mounting only ~21–29 DOM rows (`transform: translateY(...)`), with sorting, drag/keyboard column resizing, left/right column pinning, single/multi/shift-range selection, roving-tabindex keyboard navigation, and `aria-live` screen-reader announcements.
+2. **A flagship Virtualized Data Grid** capable of rendering **100,000 deterministic employee records** while mounting only ~17–21 DOM rows (`transform: translateY(...)`), with sorting, drag/keyboard column resizing, left/right column pinning, single/multi/shift-range selection, roving-tabindex keyboard navigation, and `aria-live` screen-reader announcements.
 3. **An interactive Demo Application** featuring a Data Grid toolbar (search, department filter, status filter, reset, selection actions, column visibility), live grid footer metrics, light/dark theme switcher, and interactive Component Gallery.
 
 ## Architecture
@@ -58,7 +58,7 @@ docs/                # Benchmark report (BENCHMARKS.md) & Rollup bundle analysis
 ## Features
 
 - **Design System**: Clean enterprise slate/navy palette with semantic tokens for colors, spacing, typography, radii, shadows, z-index layers, focus rings, light/dark themes, and `prefers-reduced-motion`.
-- **100K-Row Virtualization**: Only viewport-visible rows plus overscan (`21–29` rows) are mounted in the DOM.
+- **100K-Row Virtualization**: Only viewport-visible rows plus overscan (`17–21` rows with `overscan=4`) are mounted in the DOM.
 - **Sticky Headers & Pinned Columns**: Left/right column pinning with computed sticky offsets, corner z-index layering, and subtle elevation dividers.
 - **Column Resizing**: Pointer drag resizing (suppressing unwanted text selection) and keyboard arrow-key resizing (`ArrowLeft` / `ArrowRight`, `Shift` for 40px steps) clamped to per-column `minWidth`/`maxWidth`.
 - **Selection Models**: Single selection, multi-selection, select all visible rows, select all filtered/dataset rows, and Shift+Click / Shift+Arrow range selection using stable row IDs.
@@ -150,7 +150,7 @@ const data = getDefaultEmployeeDataset();
   getRowId={(row) => row.id}
   height={520}
   rowHeight={40}
-  overscan={8}
+  overscan={4}
 />;
 ```
 
@@ -185,14 +185,13 @@ Executed on Node `v24.14.1` and Chromium `159.0.8154.6` (Windows 11, Snapdragon 
 
 | Measurement | Result |
 | --- | --- |
-| 100K Dataset Generation (Node avg) | `128.07 ms` |
-| 100K Multi-Field Filter (Node avg) | `4.18 ms` |
-| 100K Numeric Sort (Node avg) | `35.09 ms` |
-| Mounted DOM Rows (Chromium, 100K dataset) | `21` initial / `29` scrolling |
-| Total Page DOM Nodes (Chromium) | `917` |
-| Smooth Scroll Frame Rate (`80 px/frame`, Chromium) | `53.3 FPS` (`18.75 ms` avg frame) |
+| 100K Dataset Generation (Node avg) | `117.20 ms` |
+| 100K Multi-Field Filter (Node avg) | `3.85 ms` |
+| Mounted DOM Rows (Chromium, 100K dataset, `overscan=4`) | `17` initial / `21` scrolling |
+| Total Page DOM Nodes (Chromium) | `821` |
+| Smooth Scroll (`80 px/frame`, Chromium) | `42.1–60.0 FPS` (`16.67–23.75 ms` avg; `17.08–19.16 ms` in isolated traces) |
 
-See [`docs/BENCHMARKS.md`](./docs/BENCHMARKS.md) for complete methodology, browser interaction latencies, and reproducible benchmark commands.
+See [`docs/BENCHMARKS.md`](./docs/BENCHMARKS.md) for full before/after optimization metrics, Chrome DevTools trace breakdown, rejected experiments, unresolved bottlenecks, and reproducible benchmark commands.
 
 ## Development & Testing Instructions
 

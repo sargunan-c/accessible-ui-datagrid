@@ -1,10 +1,19 @@
-import { memo, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
+import { memo, type CSSProperties, type ReactNode } from 'react';
 import { flexRender, type Column, type Row } from '@tanstack/react-table';
 import { cn } from '../../utils/cn';
-import type { StickyOffsets } from '../hooks/useGridPinning';
-import type { GridColumnMeta, GridPinSide } from '../types/grid.types';
 import styles from '../styles/DataGrid.module.css';
-import { GridCell } from './GridCell';
+
+export interface ColumnRenderSpec<TData extends object> {
+  column: Column<TData, unknown>;
+  id: string;
+  isSelect: boolean;
+  pinSide: 'left' | 'right' | false;
+  accessorKey: keyof TData | undefined;
+  hasCustomCell: boolean;
+  baseCellClass: string;
+  activeCellClass: string;
+  cellStyle: CSSProperties;
+}
 
 export interface GridRowProps<TData extends object> {
   row: Row<TData>;
@@ -12,15 +21,13 @@ export interface GridRowProps<TData extends object> {
   rowIndex: number;
   virtualStart: number;
   rowHeight: number;
-  orderedColumns: readonly Column<TData, unknown>[];
-  stickyOffsets: StickyOffsets;
-  getColumnPinSide: (columnId: string) => GridPinSide;
+  columnSpecs: readonly ColumnRenderSpec<TData>[];
   selectable: boolean;
   isSelected: boolean;
   activeColIndex: number;
-  onFocusCell: (rowIndex: number, colIndex: number) => void;
-  onRowSelect: (rowId: string, shiftKey: boolean) => void;
 }
+
+const NOOP = () => {};
 
 function GridRowInner<TData extends object>({
   row,
@@ -28,46 +35,26 @@ function GridRowInner<TData extends object>({
   rowIndex,
   virtualStart,
   rowHeight,
-  orderedColumns,
-  stickyOffsets,
-  getColumnPinSide,
+  columnSpecs,
   selectable,
   isSelected,
   activeColIndex,
-  onFocusCell,
-  onRowSelect,
 }: GridRowProps<TData>) {
   const rowStyle: CSSProperties = {
     height: rowHeight,
     transform: `translateY(${virtualStart}px)`,
   };
 
-  const visibleCells = row.getVisibleCells();
+  let cachedCells: ReturnType<Row<TData>['getAllCells']> | null = null;
   const findCell = (columnId: string) => {
-    for (let i = 0; i < visibleCells.length; i++) {
-      const candidate = visibleCells[i];
+    if (!cachedCells) cachedCells = row.getAllCells();
+    for (let i = 0; i < cachedCells.length; i++) {
+      const candidate = cachedCells[i];
       if (candidate && candidate.column.id === columnId) {
         return candidate;
       }
     }
     return undefined;
-  };
-
-  const handleRowClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (!selectable) return;
-    const target = event.target as HTMLElement | null;
-    if (target?.tagName === 'INPUT' && target.getAttribute('type') === 'checkbox') {
-      return;
-    }
-    onRowSelect(rowId, event.shiftKey);
-  };
-
-  const handleRowKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!selectable || event.target !== event.currentTarget) return;
-    if (event.key === ' ' || event.key === 'Enter') {
-      event.preventDefault();
-      onRowSelect(rowId, event.shiftKey);
-    }
   };
 
   return (
@@ -79,41 +66,29 @@ function GridRowInner<TData extends object>({
       data-row-id={rowId}
       data-index={rowIndex}
       style={rowStyle}
-      onClick={handleRowClick}
-      onKeyDown={handleRowKeyDown}
       className={cn(
         styles.row,
         rowIndex % 2 === 0 ? styles.rowEven : styles.rowOdd,
         isSelected && styles.rowSelected,
       )}
     >
-      {orderedColumns.map((column, colIndex) => {
-        const cell = findCell(column.id);
-        const pinSide = getColumnPinSide(column.id);
-        const stickyOffset =
-          pinSide === 'left'
-            ? stickyOffsets.leftOffsets[column.id]
-            : pinSide === 'right'
-              ? stickyOffsets.rightOffsets[column.id]
-              : undefined;
-
-        const meta = column.columnDef.meta as GridColumnMeta | undefined;
+      {columnSpecs.map((spec, colIndex) => {
         const isActive = activeColIndex === colIndex;
+        const cellClass = isActive ? spec.activeCellClass : spec.baseCellClass;
 
-        if (column.id === '__select__') {
+        if (spec.isSelect) {
           return (
-            <GridCell
-              key={column.id}
-              rowIndex={rowIndex}
-              colIndex={colIndex}
-              width={column.getSize()}
-              align="center"
-              isActive={isActive}
-              pinSide={pinSide}
-              stickyOffset={stickyOffset}
-              isLastLeftPinned={stickyOffsets.lastLeftPinnedId === column.id}
-              isFirstRightPinned={stickyOffsets.firstRightPinnedId === column.id}
-              onFocusCell={onFocusCell}
+            <div
+              key={spec.id}
+              role="gridcell"
+              aria-colindex={colIndex + 1}
+              tabIndex={isActive ? 0 : -1}
+              data-row-index={rowIndex}
+              data-col-index={colIndex}
+              data-active={isActive ? 'true' : undefined}
+              data-pinned={spec.pinSide || undefined}
+              style={spec.cellStyle}
+              className={cellClass}
             >
               <input
                 type="checkbox"
@@ -121,36 +96,41 @@ function GridRowInner<TData extends object>({
                 checked={isSelected}
                 tabIndex={-1}
                 aria-label={`Select row ${rowId}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onRowSelect(rowId, e.shiftKey);
-                }}
-                onChange={() => {}}
+                onChange={NOOP}
               />
-            </GridCell>
+            </div>
           );
         }
 
+        let renderedContent: ReactNode = null;
+        if (spec.hasCustomCell) {
+          const cell = findCell(spec.id);
+          if (cell) {
+            renderedContent = flexRender(spec.column.columnDef.cell, cell.getContext());
+          }
+        } else {
+          const raw =
+            spec.accessorKey !== undefined
+              ? row.original[spec.accessorKey]
+              : row.getValue(spec.id);
+          renderedContent = (raw as string | number | null | undefined) ?? null;
+        }
+
         return (
-          <GridCell
-            key={column.id}
-            rowIndex={rowIndex}
-            colIndex={colIndex}
-            width={column.getSize()}
-            align={meta?.align ?? 'left'}
-            isActive={isActive}
-            pinSide={pinSide}
-            stickyOffset={stickyOffset}
-            isLastLeftPinned={stickyOffsets.lastLeftPinnedId === column.id}
-            isFirstRightPinned={stickyOffsets.firstRightPinnedId === column.id}
-            onFocusCell={onFocusCell}
+          <div
+            key={spec.id}
+            role="gridcell"
+            aria-colindex={colIndex + 1}
+            tabIndex={isActive ? 0 : -1}
+            data-row-index={rowIndex}
+            data-col-index={colIndex}
+            data-active={isActive ? 'true' : undefined}
+            data-pinned={spec.pinSide || undefined}
+            style={spec.cellStyle}
+            className={cellClass}
           >
-            <span className={styles.cellText}>
-              {cell
-                ? flexRender(cell.column.columnDef.cell, cell.getContext())
-                : null}
-            </span>
-          </GridCell>
+            <span className={styles.cellText}>{renderedContent}</span>
+          </div>
         );
       })}
     </div>

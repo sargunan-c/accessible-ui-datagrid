@@ -59,6 +59,7 @@ export function useVirtualRows<T>({
     estimateSize,
     overscan,
     getItemKey,
+    useScrollendEvent: false,
     observeElementRect: observeRectWithFallback,
     initialRect: { width: 1200, height: viewportHeight },
   });

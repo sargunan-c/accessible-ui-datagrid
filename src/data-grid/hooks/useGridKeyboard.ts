@@ -85,7 +85,7 @@ export function useGridKeyboard({
       cancelAnimationFrame(rafId);
       if (timerId !== null) clearTimeout(timerId);
     };
-  });
+  }, [activeCell, focusCellElement]);
 
   const moveFocusTo = useCallback(
     (coord: GridCellCoordinate) => {

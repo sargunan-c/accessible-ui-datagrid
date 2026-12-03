@@ -105,6 +105,7 @@
   position: relative;
   width: 100%;
   overflow: auto;
+  overflow-anchor: none;
   background-color: var(--aui-bg-surface);
 }
 
@@ -293,6 +294,7 @@
   display: flex;
   align-items: stretch;
   width: 100%;
+  contain: layout style;
   background-color: var(--aui-bg-surface);
   border-bottom: 1px solid var(--aui-border-subtle);
 }
@@ -346,13 +348,19 @@
 }
 
 .pinShadowLeft {
-  box-shadow: var(--aui-shadow-pin-left);
   border-right: 1px solid var(--aui-border-strong);
 }
 
 .pinShadowRight {
-  box-shadow: var(--aui-shadow-pin-right);
   border-left: 1px solid var(--aui-border-strong);
+}
+
+.headerCellSticky.pinShadowLeft {
+  box-shadow: var(--aui-shadow-pin-left);
+}
+
+.headerCellSticky.pinShadowRight {
+  box-shadow: var(--aui-shadow-pin-right);
 }
 
 .alignLeft {

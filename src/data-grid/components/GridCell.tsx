@@ -1,4 +1,4 @@
-import { memo, type CSSProperties, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 import type { GridPinSide } from '../types/grid.types';
 import styles from '../styles/DataGrid.module.css';
@@ -13,11 +13,10 @@ export interface GridCellProps {
   stickyOffset?: number;
   isLastLeftPinned?: boolean;
   isFirstRightPinned?: boolean;
-  onFocusCell: (rowIndex: number, colIndex: number) => void;
   children: ReactNode;
 }
 
-export const GridCell = memo(function GridCell({
+export function GridCell({
   rowIndex,
   colIndex,
   width,
@@ -27,7 +26,6 @@ export const GridCell = memo(function GridCell({
   stickyOffset,
   isLastLeftPinned = false,
   isFirstRightPinned = false,
-  onFocusCell,
   children,
 }: GridCellProps) {
   const style: CSSProperties = {
@@ -54,7 +52,6 @@ export const GridCell = memo(function GridCell({
       data-active={isActive ? 'true' : undefined}
       data-pinned={pinSide || undefined}
       style={style}
-      onFocus={() => onFocusCell(rowIndex, colIndex)}
       className={cn(
         styles.cell,
         alignClass,
@@ -67,4 +64,4 @@ export const GridCell = memo(function GridCell({
       {children}
     </div>
   );
-});
+}

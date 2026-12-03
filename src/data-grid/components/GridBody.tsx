@@ -1,26 +1,21 @@
-import type { Column, Row } from '@tanstack/react-table';
+import type { Row } from '@tanstack/react-table';
 import type { VirtualItem } from '@tanstack/react-virtual';
 import { Skeleton } from '../../components/Skeleton';
-import type { StickyOffsets } from '../hooks/useGridPinning';
-import type { GridCellCoordinate, GridPinSide } from '../types/grid.types';
+import type { GridCellCoordinate } from '../types/grid.types';
 import styles from '../styles/DataGrid.module.css';
-import { GridRow } from './GridRow';
+import { GridRow, type ColumnRenderSpec } from './GridRow';
 
 export interface GridBodyProps<TData extends object> {
   rows: readonly Row<TData>[];
   virtualItems: readonly VirtualItem[];
   totalHeight: number;
   rowHeight: number;
-  orderedColumns: readonly Column<TData, unknown>[];
-  stickyOffsets: StickyOffsets;
-  getColumnPinSide: (columnId: string) => GridPinSide;
+  columnSpecs: readonly ColumnRenderSpec<TData>[];
   selectable: boolean;
   selectedSet: ReadonlySet<string>;
   activeCell: GridCellCoordinate;
   loading: boolean;
   emptyMessage: string;
-  onFocusCell: (rowIndex: number, colIndex: number) => void;
-  onRowSelect: (rowId: string, shiftKey: boolean) => void;
 }
 
 export function GridBody<TData extends object>({
@@ -28,16 +23,12 @@ export function GridBody<TData extends object>({
   virtualItems,
   totalHeight,
   rowHeight,
-  orderedColumns,
-  stickyOffsets,
-  getColumnPinSide,
+  columnSpecs,
   selectable,
   selectedSet,
   activeCell,
   loading,
   emptyMessage,
-  onFocusCell,
-  onRowSelect,
 }: GridBodyProps<TData>) {
   if (loading) {
     return (
@@ -83,16 +74,12 @@ export function GridBody<TData extends object>({
             rowIndex={virtualRow.index}
             virtualStart={virtualRow.start}
             rowHeight={rowHeight}
-            orderedColumns={orderedColumns}
-            stickyOffsets={stickyOffsets}
-            getColumnPinSide={getColumnPinSide}
+            columnSpecs={columnSpecs}
             selectable={selectable}
             isSelected={selectedSet.has(rowId)}
             activeColIndex={
               activeCell.rowIndex === virtualRow.index ? activeCell.colIndex : -1
             }
-            onFocusCell={onFocusCell}
-            onRowSelect={onRowSelect}
           />
         );
       })}

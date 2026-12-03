@@ -8,8 +8,9 @@ function fastStringSort(
   rowB: Row<EmployeeRecord>,
   columnId: string,
 ): number {
-  const a = rowA.getValue<string>(columnId);
-  const b = rowB.getValue<string>(columnId);
+  const key = columnId as keyof EmployeeRecord;
+  const a = rowA.original[key];
+  const b = rowB.original[key];
   if (a === b) return 0;
   return a < b ? -1 : 1;
 }

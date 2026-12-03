@@ -6,15 +6,15 @@ import { Meta } from '@storybook/blocks';
 
 ## Virtualization Strategy
 
-- `@tanstack/react-virtual` mounts only rows intersecting the scroll viewport plus `overscan` (`21–29` DOM rows for `100,000` records).
+- `@tanstack/react-virtual` mounts only rows intersecting the scroll viewport plus `overscan` (`17–21` DOM rows for `100,000` records with `overscan = 4`).
 - Virtual rows are positioned via GPU-composited `transform: translateY(...)` rather than mutating `top`/`left` on scroll.
-- `GridHeader`, `GridFooter`, `GridRow`, and `GridCell` are memoized with primitive active/selected props so moving focus or selecting a row only re-renders affected rows.
+- Scroll state (`GridScrollArea`) is isolated from `DataGrid` and `useReactTable`, `ColumnRenderSpec` styles/classes are precomputed per column config, and row clicks/focus are delegated at `[role="grid"]`.
 
 ## Measured Results (Chromium 159 / Node v24.14.1)
 
-- **100K Dataset Generation**: `128.07 ms` avg (`75.41 ms` min)
-- **100K Multi-Field Filter**: `4.18 ms` avg (Node)
-- **Mounted DOM Rows**: `21` initial / `29` scrolling (out of `100,000`)
-- **Smooth Scroll (`80 px/frame`)**: `53.3 FPS` (`18.75 ms` avg frame)
+- **100K Dataset Generation**: `117.20 ms` avg (`75.31 ms` min)
+- **100K Multi-Field Filter**: `3.85 ms` avg (Node)
+- **Mounted DOM Rows**: `17` initial / `21` scrolling (out of `100,000`)
+- **Smooth Scroll (`80 px/frame`)**: `42.1–60.0 FPS` (`16.67–23.75 ms` avg; `17.08–19.16 ms` in isolated traces)
 
-See `docs/BENCHMARKS.md` for full environment details, interaction latencies, and reproducible scripts.
+See `docs/BENCHMARKS.md` for full before/after comparisons, Chrome DevTools trace breakdowns, rejected experiments, and reproducible scripts.
